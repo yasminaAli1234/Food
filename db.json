@@ -1,0 +1,23 @@
+{
+  "appointments": [
+    {
+      "id": 1,
+      "name": "Ahmed Mohamed",
+      "time": "10:00 AM",
+      "date": "2025-07-28"
+    },
+    {
+      "id": 2,
+      "name": "Sara Ali",
+      "time": "11:00 AM",
+      "date": "2025-07-28"
+    }
+  ],
+  "patients": [
+    {
+      "id": 1,
+      "name": "Ahmed Mohamed",
+      "phone": "01012345678"
+    }
+  ]
+}
