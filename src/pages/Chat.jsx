@@ -15,27 +15,34 @@ function Chat() {
   const API_URL = "http://127.0.0.1:5000";
   const navigate = useNavigate();
 
-  const sendMessage = async () => {
-    if (!input.trim()) return;
+const sendMessage = async () => {
+  if (!input.trim()) return;
 
-    const newMsg = { sender: "user", text: input };
-    setMessages([...messages, newMsg]);
+  const newMsg = { sender: "user", text: input };
+  setMessages([...messages, newMsg]);
 
-    try {
-      const res = await axios.post(`${API_URL}/chat`, { message: input });
-      const reply = res.data.reply;
+  // أظهر كلمة "loading"
+  const loadingMsg = { sender: "bot", text: "thinking..." };
+  setMessages((prev) => [...prev, loadingMsg]);
 
-      setMessages((prev) => [...prev, { sender: "bot", text: reply }]);
-    } catch (err) {
-      console.error("Error sending message:", err);
-      setMessages((prev) => [
-        ...prev,
-        { sender: "bot", text: "❌ Error: can't reach server." },
-      ]);
-    }
+  try {
+    const res = await axios.post(`${API_URL}/chat`, { message: input });
+    const reply = res.data.reply;
 
-    setInput("");
-  };
+    // استبدل رسالة "loading" بالرد الحقيقي
+    setMessages((prev) =>
+      prev.map((msg) => (msg === loadingMsg ? { sender: "bot", text: reply } : msg))
+    );
+  } catch (err) {
+    console.error("Error sending message:", err);
+    // استبدل رسالة "loading" برسالة الخطأ
+    setMessages((prev) =>
+      prev.map((msg) => (msg === loadingMsg ? { sender: "bot", text: "❌ Error: can't reach server." } : msg))
+    );
+  }
+
+  setInput("");
+};
 
   return (
     <div

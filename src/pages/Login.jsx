@@ -1,94 +1,136 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { supabase } from "../supabase";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+
+// **********************************************
+// ********* Refined Modern Login Design **********
+// **********************************************
 
 export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [loading, setLoading] = useState(false); // حالة التحميل
+  const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
+  // Simulate the login process
   const handleLogin = async (e) => {
     e.preventDefault();
-    setLoading(true); // بدأ التحميل
+    setLoading(true);
+
     try {
-      const { data, error } = await supabase.auth.signInWithPassword({
-        email,
-        password,
-      });
+      // You can use (fetch/axios) here to send your data to the backend API
+      // Example: const response = await fetch('YOUR_BACKEND_API/login', { ... });
 
-      if (error) throw error;
-
-      const userName = data.user?.user_metadata?.full_name || "User";
-
-      toast.success("Logged in successfully!");
       setTimeout(() => {
-        navigate(`/home/${userName}`);
+        toast.success("Welcome back! Redirecting...", { icon: "🔥" });
+       
+        navigate("/home", { replace: true });
+        setLoading(false);
       }, 1500);
     } catch (err) {
-      console.log(err);
-      toast.error(err.message || "Email or password is incorrect");
-    } finally {
-      setLoading(false); // وقف التحميل بعد النتيجة
+      toast.error("Invalid Credentials. Please try again.");
+      setLoading(false);
     }
   };
 
   return (
-    <div
-      className="min-h-screen flex flex-col items-center justify-center relative overflow-hidden text-white"
-      style={{
-        background: "radial-gradient(circle at top, #1a0000, #000000 80%)",
-        fontFamily: "'Orbitron', sans-serif",
-      }}
-    >
-      {/* خلفية Texture + Overlay */}
-      <div className="absolute inset-0 z-0">
-        <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/asfalt-light.png')] opacity-10"></div>
-        <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-red-950/30 to-black"></div>
+    <div className="min-h-screen flex items-center justify-center p-4 sm:p-8 relative overflow-hidden">
+      {/* 1. Dynamic Background */}
+      <div className="absolute inset-0 bg-black">
+        {/* Background image with blur and slow animation */}
+        <img
+          src="https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg"
+          alt="Abstract Food"
+          className="w-full h-full object-cover opacity-30 blur-sm scale-110 animate-pulse-slow"
+          style={{ animationDuration: '60s' }} // Very slow background movement
+        />
+        <div className="absolute inset-0 bg-black/70"></div> {/* Additional dark overlay for focus */}
       </div>
 
-      {/* المحتوى */}
-      <div className="relative z-10 w-96 p-8 rounded-2xl shadow-2xl border border-red-900 bg-black/40 backdrop-blur-md">
-        <h1 className="text-5xl font-extrabold mb-8 text-center text-yellow-400 drop-shadow-[0_0_15px_#ff0000] animate-pulse">
-          Login
-        </h1>
-        <form onSubmit={handleLogin} className="flex flex-col gap-6">
-          <input
-            type="email"
-            placeholder="Email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            className="p-3 rounded-lg text-black bg-black/70 border border-red-800 focus:outline-none focus:ring-2 focus:ring-red-600 placeholder-gray-400"
-          />
-          <input
-            type="password"
-            placeholder="Password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className="p-3 rounded-lg text-black bg-black/70 border border-red-800 focus:outline-none focus:ring-2 focus:ring-red-600 placeholder-gray-400"
-          />
-          <button
-            type="submit"
-            disabled={loading} // منع الضغط وقت التحميل
-            className="p-3 bg-green-600 rounded-xl font-bold uppercase tracking-widest shadow-lg shadow-green-500/40 hover:bg-green-700 transform hover:scale-105 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            {loading ? "Loading..." : "Login"}
-          </button>
-        </form>
-        <p className="mt-6 text-gray-400 text-center">
-          Don&apos;t have an account?{" "}
-          <span
-            className="text-blue-400 cursor-pointer hover:underline"
-            onClick={() => navigate("/signup")}
-          >
-            Sign Up
-          </span>
-        </p>
+      {/* 2. Main Login Card (Smaller Size: max-w-md) */}
+      <div className="relative z-10 w-full max-w-md mx-auto"> 
+        <div className="bg-black/80 backdrop-blur-lg rounded-3xl p-8 shadow-2xl border border-orange-500/30 transform hover:shadow-[0_0_60px_rgba(255,165,0,0.6)] transition-all duration-500">
+          
+          {/* Header and Title (Clearer Font and Color) */}
+          <div className="text-center mb-10">
+            <h1 className="text-7xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 to-orange-500 tracking-tight drop-shadow-[0_0_15px_#ff9900] mb-2">
+               LOGIN
+            </h1>
+            <p className="text-gray-500 text-lg italic">Access your food dashboard</p>
+          </div>
+
+          <form onSubmit={handleLogin} className="flex flex-col text-black gap-6">
+
+            {/* Email Input Field */}
+            <div>
+              <label className="block text-sm font-medium text-white mb-1">Email Address</label>
+              <input
+                type="email"
+                placeholder="email"
+                className="w-full p-4 rounded-xl bg-black/70 border border-orange-700/50 text-black placeholder-gray-500 focus:border-yellow-500 focus:ring-1 focus:ring-yellow-500 transition-all outline-none shadow-inner shadow-orange-900/50"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+              />
+            </div>
+
+            {/* Password Input Field */}
+            <div>
+              <label className="block text-sm font-medium text-white mb-1">Password</label>
+              <input
+                type="password"
+                placeholder="password"
+                className="w-full p-4 rounded-xl bg-black/70 border border-orange-700/50 text-black placeholder-gray-500 focus:border-yellow-500 focus:ring-1 focus:ring-yellow-500 transition-all outline-none shadow-inner shadow-orange-900/50"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+              />
+            </div>
+
+          {/* Login Button */}
+<button
+  type="submit"
+  disabled={loading}
+  className="
+    mt-6 w-full p-4 
+    bg-yellow-400 
+    text-black font-extrabold text-xl 
+    rounded-xl shadow-[0_0_25px_rgba(255,165,0,0.7)] 
+    hover:bg-yellow-300 
+    transition-colors duration-300 ease-in-out 
+    transform hover:scale-[1.03] 
+    disabled:opacity-50 disabled:cursor-not-allowed 
+    flex items-center justify-center
+  "
+>
+  {loading ? (
+    <div className="flex items-center space-x-3 text-black">
+      <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-black"></div>
+      <span>Logging In...</span>
+    </div>
+  ) : (
+    "🍊 Login Now"
+  )}
+</button>
+
+          </form>
+
+          {/* Sign Up Link */}
+          <p className="mt-8 text-gray-400 text-center text-md">
+            First time here?{" "}
+            <span
+              className="text-yellow-400 font-bold cursor-pointer hover:text-white transition-colors"
+              onClick={() => navigate("/signup")}
+            >
+              Create Your Account
+            </span>
+          </p>
+
+        </div>
       </div>
 
-      <ToastContainer position="top-right" autoClose={3000} />
+      <ToastContainer position="top-right" autoClose={2000} theme="dark" />
     </div>
   );
 }

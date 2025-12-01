@@ -89,7 +89,7 @@ export default function Control() {
 
           {/* أزرار التحكم */}
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-            <button
+            {/* <button
               onClick={() =>
                 sendCommand(status?.door === "open" ? "servo_close" : "servo_open")
               }
@@ -100,7 +100,7 @@ export default function Control() {
               }`}
             >
               {status?.door === "open" ? "🔒 Close Door" : "🔓 Open Door"}
-            </button>
+            </button> */}
 
             <button
               onClick={() => sendCommand("led_on")}
@@ -108,13 +108,13 @@ export default function Control() {
             >
               💡 LED On
             </button>
-
+{/* 
             <button
               onClick={() => sendCommand("servo_close")}
               className="px-6 py-3 rounded-lg font-bold bg-purple-600 hover:bg-purple-700 shadow-lg hover:scale-105 transition"
             >
               🌀 Servo Close
-            </button>
+            </button> */}
 
             <button
               onClick={() => sendCommand("reset")}
