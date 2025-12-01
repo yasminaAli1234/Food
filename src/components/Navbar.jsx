@@ -23,9 +23,6 @@ const Navbar = ({ onLogout, onCartClick }) => {
           title="View Cart"
         >
           🛒
-          <span className="absolute top-0 right-0 px-1.5 py-0.5 text-xs font-bold text-white bg-orange-500 rounded-full">
-            3
-          </span>
         </button>
 
         {/* Logout */}

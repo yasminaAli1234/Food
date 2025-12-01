@@ -1,10 +1,12 @@
 // import { useCart } from './Context/CartContext';
+import { useCart } from '../Context/CartContext';
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom';
+import { toast } from 'react-toastify';
 
 const Category = () => {
   
-// const { addToCart } = useCart();
+const { addToCart } = useCart();
   // -------------------- Updated Categories Mock Data --------------------
 const categoriesData = [
   { id: 1, name: "All Dishes", icon: "🍽️", image: "https://images.pexels.com/photos/1032473/pexels-photo-1032473.jpeg?auto=compress&cs=tinysrgb&w=600" },
@@ -123,10 +125,13 @@ const MealCard = ({ food_item }) => {
 
 const handleAddToCart = (e) => {
   e.stopPropagation();
-  // addToCart(food_item, quantity);
+  addToCart(food_item, quantity); // <--- فعلنا إضافة الكارت
   toast.success(`${quantity} × ${food_item.item_name} added to cart!`);
+  setFloating(true);
+  setTimeout(() => setFloating(false), 800);
   setQuantity(1);
 };
+
   
   // Logic to navigate to the details page, passing the item data
   const handleViewDetails = () => {

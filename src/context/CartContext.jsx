@@ -1,42 +1,47 @@
-import { createContext, useContext, useState } from "react";
-import React from 'react'
+import React, { createContext, useContext, useState } from "react";
+
 const CartContext = createContext();
 
+export const useCart = () => useContext(CartContext);
+
 export const CartProvider = ({ children }) => {
-  const [cart, setCart] = useState([]); 
+  const [cart, setCart] = useState([]);
 
-  const addToCart = (item, quantity = 1) => {
-    setCart((prev) => {
-      const existing = prev.find((x) => x.item_id === item.item_id);
-
+  const addToCart = (product, quantity) => {
+    setCart(prev => {
+      const existing = prev.find(item => item.item_id === product.item_id);
       if (existing) {
-        return prev.map((x) =>
-          x.item_id === item.item_id
-            ? { ...x, quantity: x.quantity + quantity }
-            : x
+        return prev.map(item =>
+          item.item_id === product.item_id
+            ? { ...item, quantity: item.quantity + quantity }
+            : item
         );
+      } else {
+        // هنا بنضيف كل بيانات المنتج + quantity
+        return [...prev, { ...product, quantity }];
       }
-
-      return [...prev, { ...item, quantity }];
     });
   };
 
   const removeFromCart = (item_id) => {
-    setCart((prev) => prev.filter((x) => x.item_id !== item_id));
+    setCart(prev => prev.filter(item => item.item_id !== item_id));
   };
 
-  const clearCart = () => setCart([]);
+  const updateCartQty = (id, type) => {
+    setCart(prev =>
+      prev.map(item =>
+        item.item_id === id
+          ? { ...item, quantity: type === "inc" ? item.quantity + 1 : Math.max(1, item.quantity - 1) }
+          : item
+      )
+    );
+  };
 
-  const total = cart.reduce(
-    (sum, item) => sum + (item.price - item.discount) * item.quantity,
-    0
-  );
+  const clearCart = () => setCart([]); 
 
   return (
-    <CartContext.Provider value={{ cart, addToCart, removeFromCart, clearCart, total }}>
+    <CartContext.Provider value={{ cart, addToCart, removeFromCart, updateCartQty, clearCart }}>
       {children}
     </CartContext.Provider>
   );
 };
-
-export const useCart = () => useContext(CartContext);

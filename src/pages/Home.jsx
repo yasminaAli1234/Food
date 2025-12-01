@@ -90,15 +90,17 @@ const CustomerReviews = () => {
 // -------------------- Home --------------------
 export default function Home() {
 
-  const handleLogout = () => {
-    navigate("/login");
-  };
 
  const navigate = useNavigate()
   const handleCartClick = () => {
     // toast.info("Opening your Shopping Cart!", { icon: "🛒" });
     navigate("/home/cart");
   };
+
+    const handleLogout = () => {
+    navigate("/login");
+  };
+
 
   return (
     <div className="min-h-screen bg-white text-white relative">
@@ -138,12 +140,12 @@ export default function Home() {
 
     <div className="flex justify-center space-x-6">
       {/* Primary Button */}
-      <button className="bg-yellow-600 hover:bg-orange-700 text-white px-10 py-4 rounded-full font-bold text-xl shadow-xl transition-all hover:scale-105 shadow-orange-500/50">
-        Order Now
+      <button onClick={()=>navigate("/home/my-orders")} className="bg-yellow-600 hover:bg-orange-700 text-white px-10 py-4 rounded-full font-bold text-xl shadow-xl transition-all hover:scale-105 shadow-orange-500/50">
+        View Orders
       </button>
 
       {/* Secondary Button */}
-      <button className="bg-transparent border-2 border-yellow-400 text-yellow-400 px-10 py-4 rounded-full font-bold text-xl transition-all hover:bg-yellow-400 hover:text-black">
+      <button onClick={()=>navigate("/home/menu")} className="bg-transparent border-2 border-yellow-400 text-yellow-400 px-10 py-4 rounded-full font-bold text-xl transition-all hover:bg-yellow-400 hover:text-black">
         View Menu
       </button>
     </div>

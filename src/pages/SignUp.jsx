@@ -11,29 +11,46 @@ export default function SignUp() {
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
-  const handleSignUp = async (e) => {
-    e.preventDefault();
-    if (!name) {
-      toast.error("Please enter your name");
-      return;
+const handleSignUp = async (e) => {
+  e.preventDefault();
+
+  if (!name) {
+    toast.error("Please enter your name");
+    return;
+  }
+
+  setLoading(true);
+
+  try {
+    const response = await fetch("http://localhost/food_ordering/registration.php", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        name: name,
+        email: email,
+        pass: password
+      })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || result.status === "error") {
+      throw new Error(result.message || "Signup failed");
     }
-    setLoading(true);
-    try {
-      const { data, error } = await supabase.auth.signUp({
-        email,
-        password,
-        options: { data: { full_name: name } },
-      });
-      if (error) throw error;
-      toast.success("Account created successfully! Check your email 📩");
-      setTimeout(() => navigate("/"), 2000);
-    } catch (err) {
-      console.log(err);
-      toast.error(err.message || "Something went wrong, try again");
-    } finally {
-      setLoading(false);
-    }
-  };
+
+    toast.success("Account created successfully!");
+    setTimeout(() => navigate("/"), 2000);
+
+  } catch (err) {
+    console.error(err);
+    toast.error(err.message || "Something went wrong");
+  } finally {
+    setLoading(false);
+  }
+};
+
 
   return (
     <div className="min-h-screen flex items-center justify-center p-4 sm:p-8 relative overflow-hidden">
